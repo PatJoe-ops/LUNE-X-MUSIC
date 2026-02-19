@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUNE X | Music Promotion</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #0f0f1a;
+    color: #fff;
+    scroll-behavior: smooth;
+}
+
+/* Navigation */
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ff2e63;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ff2e63;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* Hero */
+.hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 1rem;
+}
+
+.hero-content {
+    background: rgba(0,0,0,0.6);
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    background: #ff2e63;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: #e61e53;
+}
+
+/* Sections */
+section {
+    padding: 5rem 10%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2rem;
+    color: #ff2e63;
+}
+
+/* About */
+.about {
+    text-align: center;
+}
+
+/* Music */
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.music-card {
+    background: #1a1a2e;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.music-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.music-card:hover {
+    transform: translateY(-10px);
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 10px;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Contact */
+.contact {
+    text-align: center;
+}
+
+.contact input, .contact textarea {
+    width: 100%;
+    padding: 0.8rem;
+    margin: 0.5rem 0;
+    border-radius: 5px;
+    border: none;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    background: #111;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+    nav ul {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: #111;
+        flex-direction: column;
+        width: 200px;
+        padding: 1rem;
+        display: none;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">LUNE X</div>
+<ul id="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#music">Music</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<div class="menu-toggle" id="menu-toggle">&#9776;</div>
+</nav>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+<div class="hero-content">
+<h1>Feel The Sound of LUNE X</h1>
+<p>Next Generation Music Promotion & Creative Sound Experience</p>
+<a href="#music" class="btn">Explore Music</a>
+</div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+<h2 class="section-title">About LUNE X</h2>
+<p>LUNE X is a modern music promotion platform dedicated to elevating artists, showcasing fresh sounds, and connecting music lovers worldwide. We bring energy, creativity, and rhythm into every beat.</p>
+</section>
+
+<!-- Music -->
+<section id="music">
+<h2 class="section-title">Latest Releases</h2>
+<div class="music-grid">
+<div class="music-card">
+<img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f" alt="Music">
+<h3>Midnight Pulse</h3>
+<button class="btn" onclick="playAlert()">Listen Now</button>
+</div>
+<div class="music-card">
+<img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d" alt="Music">
+<h3>Neon Dreams</h3>
+<button class="btn" onclick="playAlert()">Listen Now</button>
+</div>
+<div class="music-card">
+<img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2" alt="Music">
+<h3>Stellar Waves</h3>
+<button class="btn" onclick="playAlert()">Listen Now</button>
+</div>
+</div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+<h2 class="section-title">Live Moments</h2>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1506157786151-b8491531f063" alt="Concert">
+<img src="https://images.unsplash.com/photo-1497032205916-ac775f0649ae" alt="DJ">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" alt="Headphones">
+<img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745" alt="Stage">
+</div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+<h2 class="section-title">Get In Touch</h2>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="5" placeholder="Your Message"></textarea>
+<button class="btn" onclick="sendMessage()">Send Message</button>
+</section>
+
+<footer>
+<p>© 2026 LUNE X | All Rights Reserved</p>
+</footer>
+
+<script>
+// Mobile menu toggle
+const toggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+
+toggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+// Dummy music play function
+function playAlert() {
+    alert("🎵 Music preview coming soon on LUNE X!");
+}
+
+// Dummy contact function
+function sendMessage() {
+    alert("Thank you for contacting LUNE X! We'll get back to you soon.");
+}
+</script>
+
+</body>
+</html>
